@@ -1,0 +1,39 @@
+activation: leakyrelu
+age_cutoff: null
+batch_normalization: true
+batch_size: 64
+c: 40
+ckpt_path: ./checkpoints
+cohort_filter: null
+dataset_name: KORA
+datasets_config_file: data/datasets_config.yaml
+drop_collumns: []
+dropout_rate: 0.5545753305689876
+first_hidden_dim: 516
+fold: I:5/5 - O:1/1
+l1_lambda: 0.009326878755945713
+layer_size_progression: same
+learning_rate: 0.007047006578821372
+learning_rate_scheduler: true
+limit_rows: null
+loss: Huber_Loss
+max_epochs: 200
+model: NN
+n_splits: 10 # make 10 folds
+num_layers: 5
+num_workers: 0 # 0 to make deterministic
+optimizer: AdamW
+target_column: age_in_years
+use_early_stopping: true
+use_skip_connections: true
+use_wandb: true
+weight_decay: 0.003003270343788106
+
+fixed_hyperparameters_with_crossvalidation: true
+#tune_scheme: split_nested_cv
+
+
+username: sophie
+wandb_entity: mein_user_oder_team
+wandb_project: KORA_fixed_cv_age_in_years
+experiment_name: KORA_fixed_cv_age_in_years

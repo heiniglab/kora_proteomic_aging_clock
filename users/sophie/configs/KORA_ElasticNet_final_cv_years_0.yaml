@@ -1,0 +1,24 @@
+age_cutoff: null
+alpha: 0.15305409036083795
+batch_size: 32
+c: 60
+cohort_filter: null
+dataset_name: KORA
+datasets_config_file: data/datasets_config.yaml
+drop_collumns: []
+
+fold: I:5/5 - O:1/1
+l1_ratio: 0.02675978234051568
+limit_rows: null
+max_epochs: 10000
+model: ElasticNet
+n_splits: 10  
+num_workers: 0
+target_column: age_in_years
+xuse_wandb: true
+username: sophie
+wandb_entity: mein_user_oder_team
+
+experiment_name: KORA_ElasticNet_final_cv_years_0
+fixed_hyperparameters_with_crossvalidation: true
+wandb_project: KORA_ElasticNet_final_cv_years_0

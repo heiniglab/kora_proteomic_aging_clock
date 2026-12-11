@@ -1,0 +1,49 @@
+experiment_name: KORA_ElasticNet_tune_years_0
+wandb_project: KORA_ElasticNet_tune_years_0
+
+wandb_entity:  "mein_user_oder_team"   # optional
+
+use_wandb: True
+
+username: 'sophie'
+
+# Data
+datasets_config_file: "data/datasets_config.yaml"
+dataset_name: "KORA"
+age_cutoff: null   #  
+limit_rows:  
+num_workers: 12 
+
+target_column: "age_in_years"
+drop_collumns: []  # Optional: add any extra columns you want to drop
+cohort_filter:  # enter the cohort name (S4, F4, FF4) or leaf empty if no filterting is supposed to be done
+
+# Cross-validation
+fixed_hyperparameters_with_crossvalidation: 
+tune_scheme: "split_nested_cv" # "split", "cv", ("nested_cv"), "split_nested_cv"
+n_splits: 5 #
+
+# If a hyperparameter is empty, False or not in the config then it wont't be used
+model: "ElasticNet"  # ElasticNet, LinearRegression, RandomBaseline, NN
+#----------
+
+
+c: 60  # set a number if random or baeysian is used, default is 10
+sweep:
+  method: bayes  # "grid", "random", "bayes"
+  metric:
+    goal: maximize #minimize
+    name: average_r2_val   #val_loss
+  parameters:
+    batch_size:
+      values: [32] # has no impact. Data is extracted from the the dataModule 
+    max_epochs:
+      values: [10000] # automatically uses 
+    alpha:
+      min: 0.0
+      max: 100.0
+    l1_ratio:
+      min: 0.0
+      max: 1.0
+
+    

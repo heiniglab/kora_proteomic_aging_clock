@@ -1,0 +1,23 @@
+# Default manuscript inputs. Paths are relative to this manifest.
+dataset_name: KORA
+target_column: age_in_years
+num_workers: 0
+
+dataset_path: ../links/sQC_log_quantile_z_scale_with_age_in_days.csv
+clinical_visits_csv: ../links/new_qc_quantil_normalized.csv
+followup_csv: ../links/pv_58_24o_daten.csv
+
+resage_path: ../links/sophie_clock_runs/KORA_fixed_cv_age_in_years_20260224_195251/predictions.csv
+s4_ff4_predictions: ../links/sophie_clock_runs/KORA_cohort_tune_0_combi_S4_FF4_final_CV_20260304_184933/predictions.csv
+f4_transfer_predictions: ../links/sophie_clock_runs/transfer_to_external_dataset/transfer_S4_FF4_0_combi_clock_to_F4_0/predictions.csv
+elastic_net_predictions: ../links/sophie_clock_runs/KORA_ElasticNet_final_cv_years_0_20260306_182222/predictions.csv
+
+mediation_csv: ../outputs/pygformula_s4_survival/reporting_20261127/all_results_final.csv
+shap_path: ../links/sophie_clock_runs/KORA_fixed_cv_age_in_years_20260224_195251/shap_values_all_folds.csv
+mr_results_path: ../links/pqtl_s4_filtered_res.xlsx
+protein_gene_mapping: ../links/idmapping_final.xlsx
+hallmark_gmt: ../links/Enrichr.MSigDB_Hallmark_2020.gmt
+
+prediction_column_mapping:
+  patient_id: zz_nr_DigiMed_Bayern
+  fold_cohort: Cohort

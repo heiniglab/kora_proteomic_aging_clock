@@ -1,0 +1,55 @@
+# Experiment naming
+experiment_name: outputs/3010.csv #run_060226_proteomic_clock
+wandb_project: ProteomicClock
+
+wandb_entity:  "mein_user_oder_team"   # optional
+
+use_wandb: false
+
+
+merged_output_file: outputs/.csv
+#outputs/060226.csv
+username: 'raphael'
+
+# Data
+data_path: links/new_qc_quantil_normalized.csv
+drop_columns: []  # Optional: add any extra columns you want to drop
+cohort_column: 
+cohort_filter: 
+# Previous age-prediction input:
+# resage_path: "outputs/zz_IDs_cv2910SHAP_200.csv"
+# Sophie's NN_years_0 predictions; age acceleration is prediction minus target.
+resage_path: "/ictstr01/groups/epigenereg01/workspace/projects/so_th_pu/proteomic_aging_clocks_teamwork/outputs/sophie/KORA_fixed_cv_age_in_years_20260224_195251/predictions.csv"
+prediction_column_mapping:
+  patient_id: zz_nr_DigiMed_Bayern
+  fold_cohort: Cohort
+datasets_config_file: "data/datasets_config.yaml"
+dataset_name: "KORA"
+age_cutoff:   # new
+target_column: "age_in_years"
+
+# Model Hyperparameters (from best sweep run)
+activation: relu
+batch_size: 128
+learning_rate: 0.0019821007798220126
+dropout_rate: 0.36029352734514486
+weight_decay: 0.00014045572369490836
+l1_lambda: 0.001
+use_skip_connections: true
+
+
+
+# Training
+max_epochs: 2#00
+ckpt_path: ./checkpoints
+random_state: 42
+test_size: 0.1  # Only used in sweep, not in CV
+limit_rows:
+
+# Cross-validation
+n_splits: 10 
+
+zz_column: "zz_nr_DigiMed_Bayern"
+
+#custom:
+ # prefix1: '040226'

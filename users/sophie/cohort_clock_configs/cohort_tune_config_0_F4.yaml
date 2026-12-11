@@ -1,0 +1,84 @@
+age_cutoff: null
+c: 40
+ckpt_path: ./checkpoints
+cohort_filter: null
+dataset_name: KORA
+datasets_config_file: data/datasets_config.yaml
+drop_collumns: []
+experiment_name: KORA_cohort_tune_0_F4
+fixed_hyperparameters_with_crossvalidation: null
+limit_rows: null
+model: NN
+n_splits: 5
+num_workers: 12
+subset_to_cohorts:
+- F4
+sweep:
+  method: bayes
+  metric:
+    goal: maximize
+    name: average_r2_val
+  parameters:
+    activation:
+      values:
+      - leakyrelu
+      - relu
+    batch_normalization:
+      values:
+      - true
+    batch_size:
+      values:
+      - 16
+      - 32
+      - 64
+    dropout_rate:
+      max: 0.7
+      min: 0.3
+    first_hidden_dim:
+      values:
+      - 256
+      - 516
+    l1_lambda:
+      max: 0.01
+      min: 0.001
+    layer_size_progression:
+      values:
+      - same
+    learning_rate:
+      max: 0.01
+      min: 0.0001
+    learning_rate_scheduler:
+      values:
+      - true
+    loss:
+      values:
+      - Huber_Loss
+      - MSE
+      - MAE
+    max_epochs:
+      values:
+      - 200
+    num_layers:
+      values:
+      - 3
+      - 4
+      - 5
+    optimizer:
+      values:
+      - AdamW
+    use_early_stopping:
+      values:
+      - true
+    use_skip_connections:
+      values:
+      - false
+      - true
+    weight_decay:
+      max: 0.01
+      min: 0.001
+target_column: age_in_years
+tune_scheme: split_nested_cv
+use_wandb: true
+username: sophie
+wandb_entity: mein_user_oder_team
+wandb_project: KORA_cohort_tune_0_F4

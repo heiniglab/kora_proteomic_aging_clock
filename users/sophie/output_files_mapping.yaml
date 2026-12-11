@@ -1,0 +1,12 @@
+cohort_clocks:
+  S4_FF4_0_combi_clock: 
+    sweep: "sophie-pusch-technical-university-of-munich/KORA_cohort_tune_0_combi_S4_FF4/je4c2kma"
+    mapped_name: "Cohort S4 + FF4"
+    tune_config: "users/sophie/cohort_clock_configs/cohort_tune_config_0_combi_S4_FF4.yaml"
+    tune_output: "outputs/clock_runs/KORA_cohort_tune_0_combi_S4_FF4_20260304_051010"
+    #clock_config: # copied to clock output folder
+    clock_output_folder: "outputs/clock_runs/KORA_cohort_tune_0_combi_S4_FF4_final_CV_20260304_184933"
+    best_fold: 4
+    transfered_to: ["F4_0_clock"]
+  F4_0_clock: 
+    clock_output_folder: "outputs/clock_runs/KORA_cohort_tune_0_F4_final_CV_20260302_122320"

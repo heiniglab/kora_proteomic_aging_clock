@@ -1,0 +1,79 @@
+experiment_name: KORA_tune_complete
+wandb_project: KORA_tune_complete
+
+wandb_entity:  "mein_user_oder_team"   # optional
+
+use_wandb: True
+
+username: 'sophie'
+
+# Data
+datasets_config_file: "data/datasets_config.yaml"
+dataset_name: "KORA"
+age_cutoff:    #  
+limit_rows:   # !!!!!!!!!!!!!!!!!!!!!!!!!!!
+num_workers: 12 #!!!!!!!!!!
+
+target_column: "age_in_days"
+drop_collumns: [] 
+cohort_filter:  
+
+# Cross-validation
+fixed_hyperparameters_with_crossvalidation: 
+tune_scheme: "split_nested_cv" # "split", "cv", ("nested_cv"), "split_nested_cv"
+n_splits: 5 # minimum n_splits is 3
+
+model: "NN"  # ElasticNet, LinearRegression, RandomBaseline, NN
+#------ckpt_path----
+
+ckpt_path: ./checkpoints
+c: 60  # set a number if random or baeysian is used, default is 10
+sweep:
+  method: bayes  # "grid", "random", "bayes"
+  metric:
+    goal: maximize #minimize
+    name: average_r2_val   #val_loss
+
+  parameters:
+    num_layers:
+      values: [1,2,3,4,5]
+    first_hidden_dim:
+      values: [128, 256, 516]
+    layer_size_progression:
+      values: ["root" , "same" , "half"]  # "same": all layers of same size , "half": half layer sizes , "root": reduce by 1/sqrt(2)
+    batch_size:
+      values: [16,32, 64, 128]
+    batch_normalization:
+      values: [True, False]
+    max_epochs:
+      values: [200]
+    use_early_stopping:
+      values: [True]
+    learning_rate:
+      max: 0.01
+      min: 0.00001
+    learning_rate_scheduler:
+      values: [True, False] 
+    optimizer:
+      values: ["SGD", "AdamW"]
+    use_skip:
+      values: [False]
+    activation:
+      values: ["leakyrelu", "relu", "tanh", "sigmoid"]
+    loss:
+      values: ["Huber_Loss", "MSE" , "MAE"] # MSE, MAE, Huber_Loss
+    l1_lambda:
+      max: 0.01
+      min: 0.00001
+    weight_decay:
+      max: 0.01
+      min: 0.00001
+    dropout_rate:
+      max: 0.7
+      min: 0.3
+
+
+
+
+
+    

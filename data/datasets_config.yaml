@@ -1,0 +1,25 @@
+KORA:
+  file_path: 'links/sQC_log_quantile_z_scale_with_age_in_days.csv' #"links/new_qc_quantil_normalized.csv"
+  protein_columns: # probably don't need this
+    first: 181
+    last: 1023
+  age_in_years: talteru
+  age_in_days: age_in_days
+  sex:
+    column_name: csex
+    male: 1
+    female: 2
+  cohort_column: "Cohort"
+  sample_ID: "Index"
+  patient_ID: "zz_nr_DigiMed_Bayern"
+  plate_column: "Omicera__Plate_Number"
+  intersection_column_name: "protein_kora"
+
+  
+  ldl_column_name: "l_ldla" 
+  bmi_column_name: "tbmiwho"
+  hypertension_column_name: "tsysmm"
+  physical_activity_column_name: "thyact"
+  smoking_column_name: "tcigreg_sf"
+
+  ldl_threshold: 130

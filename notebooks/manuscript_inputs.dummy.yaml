@@ -1,0 +1,24 @@
+# Dummy manuscript inputs. Paths are relative to this manifest.
+dataset_name: KORA
+target_column: age_in_years
+num_workers: 0
+
+dataset_path: sQC_log_quantile_z_scale_with_age_in_days.csv.gz
+clinical_visits_csv: clinical_simulation/new_qc_quantil_normalized.csv
+followup_csv: clinical_simulation/pv_58_24o_daten.csv
+
+resage_path: elastic_net_cv/predictions.csv
+s4_ff4_predictions: ed2_ed3/s4_ff4_cv_predictions.csv
+f4_transfer_predictions: ed2_ed3/f4_transfer_predictions.csv
+elastic_net_predictions: elastic_net_cv/predictions.csv
+neural_network_predictions: ed2_ed3/all_wave_nn_predictions.csv
+
+mediation_csv: references/g_computation_aggregate.csv
+shap_path: shap_elastic_net/shap_values_all_folds.csv.gz
+mr_results_path: references/pqtl_s4_filtered_res.xlsx
+protein_gene_mapping: references/idmapping_final.xlsx
+hallmark_gmt: references/Enrichr.MSigDB_Hallmark_2020.gmt
+
+prediction_column_mapping:
+  patient_id: zz_nr_DigiMed_Bayern
+  fold_cohort: Cohort

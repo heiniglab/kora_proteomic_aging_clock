@@ -1,0 +1,60 @@
+# Local environments and training caches
+environment/
+venv/
+env/
+.venv/
+**/checkpoints/
+**/wandb/
+**/envs/
+
+*.so
+
+# Local data and result files
+*.csv
+*.tsv
+*.duckdb
+*.tmp
+*.temp
+*.xls
+*.xlsx
+*.json
+*.parquet
+*.h5
+*.zip
+*.tar.gz
+*.pkl
+*.joblib
+*.pgen
+*.psam
+
+# Notebook and Python runtime files
+.ipynb_checkpoints/
+/notebooks/.manuscript-*/
+*.ckpt
+__pycache__/
+*.pyc
+
+# Local editor settings
+.vscode/
+
+# Local input links and analysis outputs
+/links/*
+/outputs/
+
+# Local plots and database files
+*.png
+*.duckdb.tmp/
+duckdb_temp_storage_*.tmp
+
+# Local job logs
+slurm_jupyter_[0-9]*.txt
+slurm_error_[0-9]*.txt
+slurm-*.out
+*.err
+*.stderr
+*.stdout
+*.log
+*.log.[0-9]*
+*.log.gz
+**/logs/*
+!/slurm/logs/.gitkeep
